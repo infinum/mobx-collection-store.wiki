@@ -1,0 +1,1 @@
+Licensed under the [MIT](https://github.com/infinum/mobx-collection-store/blob/master/LICENSE) license | Maintained and sponsored by [Infinum](http://www.infinum.co)
