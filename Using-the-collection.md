@@ -68,10 +68,17 @@ Existing properties on models can be updated with normal property assignments. T
 const john = collection.add({firstName: 'John', lastName: 'Doe'}, 'person');
 const jane = collection.add({firstName: 'Jane', lastName: 'Doe'}, 'person');
 
-john.lastName = 'Smith'; // Should be used only for existing properties
-john.assign('age', 42); // Can be used for existing and new properties
-john.assignRef('spouse', jane); // Assign a dynamic reference to a model
-john.update({lastName: 'Williams', age: 25, spouse: null, city: 'San Francisco'}); // Update multiple values
+// Should be used only for existing properties
+john.lastName = 'Smith';
+
+// Can be used for existing and new properties
+john.assign('age', 42);
+
+// Assign a dynamic reference to a model
+john.assignRef('spouse', jane);
+
+// Update multiple values
+john.update({lastName: 'Williams', age: 25, spouse: null, city: 'San Francisco'});
 ```
 
 **Note:** Direct assignment should not be used for new properties because the added property won't be observable (this is a MobX limitation).
