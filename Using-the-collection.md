@@ -1,0 +1,61 @@
+# Initialisation
+
+The collection can be initialised without any parameters, or it can receive a previously serialised collection. To serialise a collection, the `toJS` method should be used:
+
+```javascript
+const collectionA = new Collection();
+collection.add({firstName: 'John', 'person');
+const data = collectionA.toJS();
+
+const collectionB = new Collection(data);
+console.log(data.length); // 1
+```
+
+# Adding models
+Models can be added to a collection in four ways:
+1. As an existing model instance: `collection.add(modelInstance);`
+2. As an array of existing model instances: `collection.add([modelInstanceA, modelInstanceB]);`
+3. As an plain object and a model type: `collection.add(plainObject, modelType);`
+4. As an array of plain objects and a model type: `collection.add([plainObjectA, plainObjectB], modelType);`
+
+The returned value will be a model instance or an array of model instances.
+
+**Note:** When adding an array of plain JS objects, all of them need to be of the same type.
+
+# Finding models
+## Find all models of a certain type
+This can be done in two ways:
+
+```javascript
+// The collection will expose properties that have same names as the registered model types.
+console.log(collection.person); // An array of models
+
+console.log(collection.findAll('person')); // An array of models
+```
+
+## Finding an exact model
+
+```javascript
+console.log(collection.find('person', 1));
+```
+
+## Finding a first model of a certain type
+
+```javascript
+console.log(collection.find('person'));
+```
+
+**Note:** If there are multiple models, it will most likely return the one that was added first, but the order is not guaranteed.
+
+## Removing models
+
+```javascript
+// Removing an exact model
+collection.remove('person', 1);
+
+// Remove all models of a certain type
+collection.remove('person');
+
+// Empty the collection
+collection.reset();
+```
