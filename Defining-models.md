@@ -1,5 +1,7 @@
 **Note:** If you're defining your own models, you also need to update the [collection configuration](Configuring-the-collection).
 
+***
+
 The models can be defined by extending the `Model` class. When extending the `Model` class, the minimal thing you should do is to define a unique `type` (can be either a number or a string):
 
 ```javascript
