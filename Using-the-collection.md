@@ -1,6 +1,6 @@
 # Initialisation
 
-The collection can be initialised without any parameters, or it can receive a previously serialised collection. To serialise a collection, the `toJS` method should be used:
+The collection can be initialised without any parameters, or it can receive a previously serialised collection. To serialise a collection, the [`toJS`](Collection#toJS) method should be used:
 
 ```javascript
 const collectionA = new Collection();
@@ -59,3 +59,7 @@ collection.remove('person');
 // Empty the collection
 collection.reset();
 ```
+
+***
+
+For specifics about the exact parameters that can be used with the mentioned methods, check out the [Collection API reference](Collection).
