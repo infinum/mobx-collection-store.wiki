@@ -7,7 +7,7 @@ The collection constructor can receive an previously serialised collection store
 # length
 The `length` property contains a total number of models in the collection instance.
 
-# types
+# static types
 The static `types` property should be an array of all custom model classes. More info in the "[Configuring the collection](Configuring-the-collection)" guide.
 
 # add
