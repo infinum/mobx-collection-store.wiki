@@ -2,7 +2,7 @@
 
 ***
 
-The models can be defined by extending the `Model` class. When extending the `Model` class, the minimal thing you should do is to define a unique [`type`](Model#static-type) (can be either a number or a string):
+The models can be defined by extending the [`Model`](Model) class. When extending the [`Model`](Model) class, the minimal thing you should do is to define a unique [`type`](Model#static-type) (can be either a number or a string):
 
 ```javascript
 import {Model} from 'mobx-collection-store';
