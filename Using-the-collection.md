@@ -47,7 +47,7 @@ console.log(collection.find('person'));
 
 **Note:** If there are multiple models, it will most likely return the one that was added first, but the order is not guaranteed.
 
-## Removing models
+# Removing models
 
 ```javascript
 // Removing an exact model
@@ -58,6 +58,19 @@ collection.remove('person');
 
 // Empty the collection
 collection.reset();
+```
+
+# Updating models
+
+Existing properties on models can be updated with normal property assignments. There are also three methods that can be used: [`assign`](Model#assign), [`assignRef`](Model#assignref) and [`update`](Model#update):
+```javascript
+const john = collection.add({firstName: 'John', lastName: 'Doe'}, 'person');
+const jane = collection.add({firstName: 'Jane', lastName: 'Doe'}, 'person');
+
+john.lastName = 'Smith'; // Should be used only for existing properties
+john.assign('age', 42); // Can be used for existing and new properties
+john.assignRef('spouse', jane); // Assign a dynamic reference to a model
+john.update({lastName: 'Williams', age: 25, spouse: null}); // Update multiple values
 ```
 
 ***
