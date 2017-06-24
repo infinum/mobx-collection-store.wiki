@@ -65,7 +65,7 @@ The MIT License
 
 ## Credits
 
-Phrasing is maintained and sponsored by
+mobx-collection-store is maintained and sponsored by
 [Infinum](http://www.infinum.co).
 
 <img src="https://infinum.co/infinum.png" width="264">
