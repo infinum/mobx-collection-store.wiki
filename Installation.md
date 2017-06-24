@@ -7,3 +7,7 @@ npm install mobx-collection-store mobx --save
 ```bash
 yarn add mobx-collection-store mobx
 ```
+
+Since the lib is exposed as a set of CommonJS modules, you'll need something like [webpack](https://webpack.js.org/) or browserify in order to use it in the browser.
+
+Don't forget to [prepare your code for production](https://webpack.js.org/guides/production/) for better performance!
