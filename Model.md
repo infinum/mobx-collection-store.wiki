@@ -48,3 +48,19 @@ assignRef<T>(key: string, value: T, type?: IType): T | IModel | Array<IModel>
 ```
 
 Method used to assign new dynamic references. The type is not required if the value is a model instance or an array of model instances. The returned value will be the referenced model or array of models.
+
+# update
+```typescript
+update(data: IModel | any): object
+```
+
+Method used to do a bulk update on the model. It can receive a different model instance or a plain JS object and it will add all their properties to the existing model.
+
+**Note:** The update will skip the model id property and reserved internal properties.
+
+# toJS
+```typescript
+toJS(): IDictionary
+```
+
+Method that returns a serialised version of the model instance. A new model instance can be created from this value.
