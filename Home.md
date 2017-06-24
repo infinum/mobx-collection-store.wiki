@@ -61,7 +61,7 @@ The library contains the following elements:
 
 ## License
 
-The MIT License
+The [MIT License](https://github.com/infinum/mobx-collection-store/blob/master/LICENSE)
 
 ## Credits
 
