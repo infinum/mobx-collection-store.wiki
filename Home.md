@@ -1,73 +1,71 @@
-# mobx-jsonapi-store
+# mobx-collection-store
 
-JSON API Store for MobX
+Structured data store for MobX. Partially influenced by [Backbone Collections](http://backbonejs.org/#Collection).
 
-Don't need any [JSON API](http://jsonapi.org/) specific features? Check out [mobx-collection-store](https://github.com/infinum/mobx-collection-store).
+**Using [JSON API](http://jsonapi.org/)?** Check out [mobx-jsonapi-store](https://github.com/infinum/mobx-jsonapi-store) - All mobx-collection-store features, and JSON API helpers in one place.
 
-[![Build Status](https://travis-ci.org/infinum/mobx-jsonapi-store.svg?branch=master)](https://travis-ci.org/infinum/mobx-jsonapi-store)
-[![Test Coverage](https://codeclimate.com/github/infinum/mobx-jsonapi-store/badges/coverage.svg)](https://codeclimate.com/github/infinum/mobx-jsonapi-store/coverage)
-[![npm version](https://badge.fury.io/js/mobx-jsonapi-store.svg)](https://badge.fury.io/js/mobx-jsonapi-store)
+***
 
-[![Dependency Status](https://david-dm.org/infinum/mobx-jsonapi-store.svg)](https://david-dm.org/infinum/mobx-jsonapi-store)
-[![devDependency Status](https://david-dm.org/infinum/mobx-jsonapi-store/dev-status.svg)](https://david-dm.org/infinum/mobx-jsonapi-store#info=devDependencies)
-[![Greenkeeper badge](https://badges.greenkeeper.io/infinum/mobx-jsonapi-store.svg)](https://greenkeeper.io/)
+[![Build Status](https://travis-ci.org/infinum/mobx-collection-store.svg?branch=master)](https://travis-ci.org/infinum/mobx-collection-store)
+[![Test Coverage](https://codeclimate.com/github/infinum/mobx-collection-store/badges/coverage.svg)](https://codeclimate.com/github/infinum/mobx-collection-store/coverage)
+[![npm version](https://badge.fury.io/js/mobx-collection-store.svg)](https://badge.fury.io/js/mobx-collection-store)
 
-## Basic example
+[![Dependency Status](https://david-dm.org/infinum/mobx-collection-store.svg)](https://david-dm.org/infinum/mobx-collection-store)
+[![devDependency Status](https://david-dm.org/infinum/mobx-collection-store/dev-status.svg)](https://david-dm.org/infinum/mobx-collection-store#info=devDependencies)
+[![Greenkeeper badge](https://badges.greenkeeper.io/infinum/mobx-collection-store.svg)](https://greenkeeper.io/)
+
+## Basic usage
 
 ```javascript
-import {Store} from 'mobx-jsonapi-store';
+import {Collection} from 'mobx-collection-store';
 
-const store = new Store();
-const user = store.sync(userResponse); // Assumption: userResponse was received from some API call and it's a valid JSON API response
-console.log(user.name); // "John"
+const collection = new Collection();
+
+const john = collection.add({
+  id: 1,
+  firstName: 'John',
+  lastName: 'Doe'
+});
+
+const jane = collection.add({
+  id: 2,
+  firstName: 'Jane',
+  lastName: 'Doe'
+});
+
+console.log(collection.length); // 2
+
+john.lastName = 'Williams';
+console.log(john.lastName); // 'Williams'
 ```
 
-For more, check out the [Getting started](https://github.com/infinum/mobx-jsonapi-store/wiki/Getting-started) guide.
+For more advanced use-cases, check out the [getting started](Getting-started) guide, or the [examples](https://github.com/infinum/mobx-collection-store/tree/master/examples) folder.
 
-## Installation
+## Getting started
 
-To install, use `npm` or `yarn`. The lib has a peer dependency of `mobx` 2.7.0 or later (including MobX 3) and `mobx-collection-store`.
+The main idea behind the library is to have one instance of the collection that contains multiple model types. This way, there can be references between models that can handle all use cases, including circular dependencies.
 
-```bash
-npm install mobx-jsonapi-store mobx-collection-store mobx --save
-```
+* [Installation](Installation)
+* [Defining models](Defining-models)
+* [References](References)
+* [Configuring the collection](Configuring-the-collection)
+* [Using the collection](Using-the-collection)
 
-```bash
-yarn add mobx-jsonapi-store mobx-collection-store mobx
-```
+## API reference
 
-Since the lib is exposed as a set of CommonJS modules, you'll need something like [webpack](https://webpack.js.org/) or browserify in order to use it in the browser.
+The library contains the following elements:
 
-Don't forget to [prepare your code for production](https://webpack.js.org/guides/production/) for better performance!
-
-# Getting started
-The main idea behind the library is to have one instance of the store that contains multiple model types. This way, there can be references between models that can handle all use cases, including circular dependencies.
-
-* [Setting up networking](https://github.com/infinum/mobx-jsonapi-store/wiki/Networking)
-* [Defining models](https://github.com/infinum/mobx-jsonapi-store/wiki/Defining-models)
-* [References](https://github.com/infinum/mobx-jsonapi-store/wiki/References)
-* [Configuring the store](https://github.com/infinum/mobx-jsonapi-store/wiki/Configuring-the-store)
-* [Using the store](https://github.com/infinum/mobx-jsonapi-store/wiki/Using-the-store)
-* [Using the network methods](https://github.com/infinum/mobx-jsonapi-store/wiki/Using-the-network)
-
-# JSON API Spec
-mobx-jsonapi-store is [100% compatible with the JSON API v1.0 spec](https://github.com/infinum/mobx-jsonapi-store/wiki/JSON-API-Spec)
-
-# API reference
-
-* [config](https://github.com/infinum/mobx-jsonapi-store/wiki/config)
-* [Store](https://github.com/infinum/mobx-jsonapi-store/wiki/Store)
-* [Record](https://github.com/infinum/mobx-jsonapi-store/wiki/Record)
-* [Response](https://github.com/infinum/mobx-jsonapi-store/wiki/Response)
-* [TypeScript interfaces](https://github.com/infinum/mobx-jsonapi-store/wiki/Interfaces)
+* [Collection](Collection)
+* [Model](Model)
+* [TypeScript interfaces](Interfaces)
 
 ## License
 
-The [MIT License](LICENSE)
+The [MIT License](https://github.com/infinum/mobx-collection-store/blob/master/LICENSE)
 
 ## Credits
 
-mobx-jsonapi-store is maintained and sponsored by
+mobx-collection-store is maintained and sponsored by
 [Infinum](http://www.infinum.co).
 
 <img src="https://infinum.co/infinum.png" width="264">
