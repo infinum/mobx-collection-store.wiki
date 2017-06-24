@@ -4,11 +4,11 @@ The collection can be initialised without any parameters, or it can receive a pr
 
 ```javascript
 const collectionA = new Collection();
-collection.add({firstName: 'John', 'person');
+collectionA.add({firstName: 'John', 'person');
 const data = collectionA.toJS();
 
 const collectionB = new Collection(data);
-console.log(data.length); // 1
+console.log(collectionB.length); // 1
 ```
 
 # Adding models
