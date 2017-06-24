@@ -111,7 +111,8 @@ bob.assignRef('siblings', [john]);
 ```
 
 # Limitations
-There are currently three limitations:
+There are currently four limitations:
 1. There is no way to force a reference to be a single model or an array. Depending on the data, it will be one or the other.
 2. A indirect reference can't be set, e.g. we can't set the persons `children`, only the `parents`.
-3. There is no way to have both direct and indirect references for the same property, e.g. when we set a `spouse` property on the steve model, jane model won't have the spouse property automatically defined - we need to do it manually.
+3. A reference can only be to a single model type, e.g. a `pet` reference can refer to a `pet` model, but can't refer to the `cat` and `dog` models at the same time.
+4. There is no way to have both direct and indirect references for the same property, e.g. when we set a `spouse` property on the steve model, jane model won't have the spouse property automatically defined - we need to do it manually.
