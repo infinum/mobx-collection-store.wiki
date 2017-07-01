@@ -6,6 +6,7 @@
   * [Configuring the collection](Configuring-the-collection)
   * [Using the collection](Using-the-collection)
   * [Persisting data locally](Persisting-data-locally)
+  * [Redux DevTools](Redux-DevTools)
 * [API reference](API-reference)
   * [Collection](Collection)
   * [Model](Model)
