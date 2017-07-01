@@ -7,8 +7,18 @@ The collection constructor can receive an previously serialised collection store
 # length
 The `length` property contains a total number of models in the collection instance.
 
+# snapshot
+A current plain JS value of the collection. The value is always immutable - a new instance is created on every change. The property is a computed property, so it can be observed using MobX.
+
 # static types
 The static `types` property should be an array of all custom model classes. More info in the "[Configuring the collection](Configuring-the-collection)" guide.
+
+# insert
+```typescript
+public insert(data: Array<object>|object): Array<IModel>
+```
+
+Function used to insert serialised data to the store. The data should be serialised using either the `serialised` property or the `toJS` function on either a model or collection. The return value is an array of inserted models.
 
 # add
 ```typescript
@@ -61,3 +71,17 @@ toJS(): Array<IDictionary>
 ```
 
 The `toJS` method will return the serialised version of the collection. Since this is a plain JS object (actually, an array of objects), it can be transformed to a string and sent trough network or saved to localStorage and be reinitialised later.
+
+# patchListen
+```typescript
+patchListen(listener: (data: IPatch, model: IModel) => void): () => void
+```
+
+Add a listener for changes on the collection. The listener function will be called with an [IPatch](Interfaces#ipatch) object
+
+# applyPatch
+```typescript
+applyPatch(patch: IPatch): void;
+```
+
+Apply an an [IPatch](Interfaces#ipatch) on the collection.
