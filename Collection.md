@@ -20,6 +20,8 @@ public insert(data: Array<object>|object): Array<IModel>
 
 Function used to insert serialised data to the store. The data should be serialised using either the `serialised` property or the `toJS` function on either a model or collection. The return value is an array of inserted models.
 
+**Important:** [`add`](Collection#add) should be used for adding new or existing models to the collection.
+
 # add
 ```typescript
 add<T>(model: Array<IModel>): Array<T>
