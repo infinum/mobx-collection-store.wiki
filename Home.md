@@ -50,6 +50,7 @@ The main idea behind the library is to have one instance of the collection that 
 * [References](References)
 * [Configuring the collection](Configuring-the-collection)
 * [Using the collection](Using-the-collection)
+* [Persisting data locally](Persisting-data-locally)
 
 ## API reference
 
