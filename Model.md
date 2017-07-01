@@ -64,3 +64,17 @@ toJS(): IDictionary
 ```
 
 Method that returns a serialised version of the model instance. A new model instance can be created from this value.
+
+# patchListen
+```typescript
+patchListen(listener: (data: IPatch, model: IModel) => void): () => void
+```
+
+Add a listener for changes on the model. The listener function will be called with an [IPatch](Interfaces#ipatch) object
+
+# applyPatch
+```typescript
+applyPatch(patch: IPatch): void;
+```
+
+Apply an an [IPatch](Interfaces#ipatch) on the model.
