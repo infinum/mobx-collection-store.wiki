@@ -5,6 +5,7 @@
   * [References](References)
   * [Configuring the collection](Configuring-the-collection)
   * [Using the collection](Using-the-collection)
+  * [Persisting data locally](Persisting-data-locally)
 * [API reference](API-reference)
   * [Collection](Collection)
   * [Model](Model)
