@@ -35,6 +35,9 @@ preprocess(rawData?: object): object
 
 Helper method used to transform the input object before creating the model instance. This can be used to either rename properties (e.g. from snake case to camel case) or any other change. The default method will return the object as is.
 
+# snapshot
+A current plain JS value of the model. The value is always immutable - a new instance is created on every change. The property is a computed property, so it can be observed using MobX.
+
 # assign
 ```typescript
 assign<T>(key: string, value: T): T | IModel | Array<IModel>
