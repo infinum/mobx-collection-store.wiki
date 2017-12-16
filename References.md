@@ -116,3 +116,5 @@ There are currently four limitations:
 2. A indirect reference can't be set, e.g. we can't set the persons `children`, only the `parents`.
 3. A reference can only be to a single model type, e.g. a `pet` reference can refer to a `pet` model, but can't refer to the `cat` and `dog` models at the same time.
 4. There is no way to have both direct and indirect references for the same property, e.g. when we set a `spouse` property on the steve model, jane model won't have the spouse property automatically defined - we need to do it manually.
+5. A model (as opposed to the id reference) reference can't be set on a model if it's not in a collection.
+6. If a model has a reference and it's not in a collection or the referenced model is not in the same collection, only the reference model id can be retrieved.
