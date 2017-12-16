@@ -11,3 +11,5 @@
   * [Collection](Collection)
   * [Model](Model)
   * [TypeScript interfaces](Interfaces)
+* Breaking changes
+  * [From v1 to v2](Breaking-changes-since-v1)
