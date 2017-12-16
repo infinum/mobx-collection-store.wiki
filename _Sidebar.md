@@ -12,4 +12,4 @@
   * [Model](Model)
   * [TypeScript interfaces](Interfaces)
 * Breaking changes
-  * [From v1 to v2](Breaking-changes-since-v1)
+  * [From v1 to v2](Migrating-from-v1-to-v2)
